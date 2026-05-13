@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="bg">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Card Royale</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="authScreen" class="auth-screen" aria-label="Акаунт">
+        <div class="auth-card">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">♠</span>
+            <div>
+              <p class="eyebrow">Профил в Card Royale</p>
+              <h1>Влез в играта</h1>
+            </div>
+          </div>
+          <p class="auth-copy">Създай си акаунт с имейл и парола или играй като гост. Гост режимът пуска всички игри, но не дава XP.</p>
+          <label>
+            Имейл
+            <input id="accountEmailInput" type="email" maxlength="64" placeholder="пример: player@mail.com" autocomplete="email" />
+          </label>
+          <label>
+            Парола
+            <input id="accountPasswordInput" type="password" maxlength="32" placeholder="минимум 4 символа" autocomplete="current-password" />
+          </label>
+          <div class="auth-actions">
+            <button id="createAccountBtn" class="primary">Създай акаунт</button>
+            <button id="loginAccountBtn">Влез</button>
+            <button id="guestPlayBtn" class="ghost-button">Играй без акаунт</button>
+          </div>
+          <p id="authMessage" class="auth-message"></p>
+        </div>
+      </section>
+
+      <section id="lobby" class="lobby" aria-label="Избор на игра">
+        <div class="hero">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">♠</span>
+            <div>
+              <p class="eyebrow">Премиум картова аркада</p>
+              <h1>Card Royale</h1>
+            </div>
+          </div>
+          <button id="profileSettingsBtn" class="profile-card profile-button" type="button">
+            <div>
+              <span class="label">Твоят профил</span>
+              <strong><span id="profileName">Играч</span> · Level <span id="lobbyLevel">1</span></strong>
+            </div>
+            <div class="xp-track" aria-label="XP прогрес">
+              <span id="lobbyXpFill"></span>
+            </div>
+            <p><span id="lobbyXp">0</span> / <span id="lobbyXpNext">120</span> XP до следващ level</p>
+          </button>
+          <p class="hero-copy">Избираш квадрат, влизаш на масата и фармиш XP. По-трудните игри дават повече награди, а всяка победа бута level-а нагоре.</p>
+        </div>
+
+        <section class="game-picker" aria-label="Игри">
+          <button class="game-tile blackjack-tile" data-game="blackjack">
+            <span class="tile-top"><span class="tile-icon">21</span><span class="tile-badge">Класика</span></span>
+            <strong>Блекджек</strong>
+            <span>Събери 21 и бий крупието.</span>
+            <span class="difficulty"><b></b><b></b><b></b><b></b><i>Трудност 4/5</i></span>
+            <span class="mini-hand" aria-hidden="true"><i>A♠</i><i>K♥</i><i>7♣</i></span>
+          </button>
+
+          <button class="game-tile war-tile" data-game="war">
+            <span class="tile-top"><span class="tile-icon">VS</span><span class="tile-badge">Бърза</span></span>
+            <strong>Война</strong>
+            <span>Теглиш карта, по-силната печели.</span>
+            <span class="difficulty easy"><b></b><b></b><i>Трудност 2/5</i></span>
+            <span class="mini-hand" aria-hidden="true"><i>Q♦</i><i>VS</i><i>9♠</i></span>
+          </button>
+
+          <button class="game-tile memory-tile" data-game="memory">
+            <span class="tile-top"><span class="tile-icon">2x</span><span class="tile-badge">Фокус</span></span>
+            <strong>Памет</strong>
+            <span>Обръщай карти и намирай двойки.</span>
+            <span class="difficulty"><b></b><b></b><b></b><i>Трудност 3/5</i></span>
+            <span class="mini-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </button>
+
+          <button class="game-tile higher-tile" data-game="higher">
+            <span class="tile-top"><span class="tile-icon">↑↓</span><span class="tile-badge">Серия</span></span>
+            <strong>По-висока / По-ниска</strong>
+            <span>Познай дали следващата е нагоре или надолу.</span>
+            <span class="difficulty"><b></b><b></b><b></b><i>Трудност 3/5</i></span>
+            <span class="mini-hand" aria-hidden="true"><i>5♣</i><i>?</i><i>J♥</i></span>
+          </button>
+
+          <button class="game-tile redblack-tile" data-game="redblack">
+            <span class="tile-top"><span class="tile-icon">Ч/Ч</span><span class="tile-badge">Фарм</span></span>
+            <strong>Червено / Черно</strong>
+            <span>Познай цвета на следващата карта.</span>
+            <span class="difficulty easy"><b></b><i>Трудност 1/5</i></span>
+            <span class="mini-hand" aria-hidden="true"><i>♥</i><i>?</i><i>♠</i></span>
+          </button>
+
+          <button class="game-tile suit-tile" data-game="suit">
+            <span class="tile-top"><span class="tile-icon">♣</span><span class="tile-badge">Риск</span></span>
+            <strong>Лов на боя</strong>
+            <span>Познай точната боя: спатия, купа, каро или пика.</span>
+            <span class="difficulty hard"><b></b><b></b><b></b><b></b><b></b><i>Трудност 5/5</i></span>
+            <span class="mini-hand" aria-hidden="true"><i>♠</i><i>♥</i><i>♦</i><i>♣</i></span>
+          </button>
+
+          <button class="game-tile lucky-tile" data-game="lucky13">
+            <span class="tile-top"><span class="tile-icon">13</span><span class="tile-badge">Сметка</span></span>
+            <strong>Щастливо 13</strong>
+            <span>Две карти: сборът ще е под, над или точно 13?</span>
+            <span class="difficulty"><b></b><b></b><b></b><b></b><i>Трудност 4/5</i></span>
+            <span class="mini-hand" aria-hidden="true"><i>8♠</i><i>+</i><i>5♦</i></span>
+          </button>
+
+          <button class="game-tile baccarat-tile" data-game="baccarat">
+            <span class="tile-top"><span class="tile-icon">9</span><span class="tile-badge">ВИП</span></span>
+            <strong>Мини Бакара</strong>
+            <span>Заложи кой ще е по-близо до 9.</span>
+            <span class="difficulty hard"><b></b><b></b><b></b><b></b><b></b><i>Трудност 5/5</i></span>
+            <span class="mini-hand" aria-hidden="true"><i>6♣</i><i>3♥</i><i>9</i></span>
+          </button>
+
+          <button class="game-tile snap-tile" data-game="snap">
+            <span class="tile-top"><span class="tile-icon">=</span><span class="tile-badge">Рефлекс</span></span>
+            <strong>Щрак</strong>
+            <span>Две карти. Ако ранговете са еднакви, натискаш Snap.</span>
+            <span class="difficulty"><b></b><b></b><b></b><i>Трудност 3/5</i></span>
+            <span class="mini-hand" aria-hidden="true"><i>8♠</i><i>=</i><i>8♥</i></span>
+          </button>
+
+          <button class="game-tile pyramid-tile" data-game="pyramid">
+            <span class="tile-top"><span class="tile-icon">Σ</span><span class="tile-badge">Мозък</span></span>
+            <strong>Пирамида 13</strong>
+            <span>Избери две карти със сбор 13 и чисти полето.</span>
+            <span class="difficulty hard"><b></b><b></b><b></b><b></b><b></b><i>Трудност 5/5</i></span>
+            <span class="mini-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </button>
+
+          <button class="game-tile klondike-tile" data-game="klondike">
+            <span class="tile-top"><span class="tile-icon">K</span><span class="tile-badge">Пасианс</span></span>
+            <strong>Клондайк</strong>
+            <span>Подреждай колони и качвай боите във фондации.</span>
+            <span class="difficulty hard"><b></b><b></b><b></b><b></b><b></b><i>Трудност 5/5</i></span>
+            <span class="mini-hand" aria-hidden="true"><i>A♠</i><i>2♠</i><i>K♥</i></span>
+          </button>
+
+          <button class="game-tile mines-tile" data-game="mines">
+            <span class="tile-top"><span class="tile-icon">✹</span><span class="tile-badge">Бомби</span></span>
+            <strong>Minesweeper</strong>
+            <span>Отваряй клетки, пази се от мини и чисти полето.</span>
+            <span class="difficulty"><b></b><b></b><b></b><b></b><i>Трудност 4/5</i></span>
+            <span class="mini-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </button>
+        </section>
+      </section>
+
+      <section id="difficultyScreen" class="difficulty-screen hidden" aria-label="Избор на трудност">
+        <div class="difficulty-card">
+          <p class="eyebrow">Избор на трудност</p>
+          <h2 id="difficultyTitle">Игра</h2>
+          <p id="difficultyCopy">По-високата трудност дава повече XP, но фармът пак е бавен.</p>
+          <div class="difficulty-options">
+            <button class="difficulty-option" data-difficulty="easy">
+              <strong>Лесно</strong>
+              <span>По-малко риск · малко XP</span>
+              <i>x0.8 XP</i>
+            </button>
+            <button class="difficulty-option primary" data-difficulty="medium">
+              <strong>Средно</strong>
+              <span>Нормален режим · стандартен XP</span>
+              <i>x1.0 XP</i>
+            </button>
+            <button class="difficulty-option" data-difficulty="hard">
+              <strong>Трудно</strong>
+              <span>Повече риск · повече XP</span>
+              <i>x1.5 XP</i>
+            </button>
+          </div>
+          <div class="auth-actions">
+            <button id="difficultyBackBtn" class="ghost-button">Назад към игрите</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="arena" class="arena hidden" aria-label="Маса за игра">
+        <section class="topbar" aria-label="Навигация">
+          <div class="brand small">
+            <span class="brand-mark" aria-hidden="true">♠</span>
+            <div>
+              <h1>Card Royale</h1>
+              <p>избрана маса</p>
+            </div>
+          </div>
+
+          <div class="arena-actions">
+            <button class="level-chip profile-chip" id="arenaProfileName" type="button">Играч</button>
+            <div class="level-chip">LVL <span id="arenaLevel">1</span></div>
+            <button id="logoutBtn" class="ghost-button">Изход</button>
+            <button id="backToLobbyBtn" class="ghost-button">Избери друга игра</button>
+          </div>
+        </section>
+
+        <section id="gameTable" class="table">
+          <div class="table-glow" aria-hidden="true"></div>
+
+          <aside class="score-panel" aria-label="Резултат">
+            <div>
+              <span class="label">Играч</span>
+              <strong id="playerScore">0</strong>
+            </div>
+            <div>
+              <span class="label">Крупие / CPU</span>
+              <strong id="dealerScore">0</strong>
+            </div>
+            <div>
+              <span class="label">Серия</span>
+              <strong id="streakScore">0</strong>
+            </div>
+            <div class="xp-panel">
+              <span class="label">XP прогрес</span>
+              <div class="xp-track"><span id="arenaXpFill"></span></div>
+              <small><span id="arenaXp">0</span> / <span id="arenaXpNext">120</span> XP</small>
+            </div>
+          </aside>
+
+          <section class="game-stage" aria-live="polite">
+            <div id="rewardToast" class="reward-toast">+XP</div>
+            <div class="game-heading">
+              <p id="gameKicker">Blackjack</p>
+              <h2 id="gameTitle">Събери 21, без да прегориш</h2>
+              <span id="statusPill" class="status-pill">Нова ръка</span>
+            </div>
+
+            <div id="blackjack" class="game-view active">
+              <div class="lane"><span class="lane-title">Крупие</span><div id="dealerHand" class="hand"></div></div>
+              <div class="lane"><span class="lane-title">Ти</span><div id="playerHand" class="hand"></div></div>
+              <div class="controls"><button id="hitBtn" class="primary">Вземи карта</button><button id="standBtn">Стой</button><button id="newBlackjackBtn">Нова ръка</button></div>
+            </div>
+
+            <div id="war" class="game-view">
+              <div class="duel"><div><span class="lane-title">Твоя карта</span><div id="warPlayerCard" class="single-card-slot"></div></div><strong class="versus">VS</strong><div><span class="lane-title">CPU карта</span><div id="warCpuCard" class="single-card-slot"></div></div></div>
+              <div class="controls"><button id="warDrawBtn" class="primary">Тегли</button><button id="warResetBtn">Ново тесте</button></div>
+            </div>
+
+            <div id="memory" class="game-view">
+              <div id="memoryGrid" class="memory-grid" aria-label="Memory карти"></div>
+              <div class="controls"><button id="memoryResetBtn" class="primary">Разбъркай</button></div>
+            </div>
+
+            <div id="higher" class="game-view">
+              <div class="higher-layout"><div><span class="lane-title">Текуща карта</span><div id="higherCard" class="single-card-slot"></div></div><div class="prediction"><span class="label">Следващата ще е...</span><div class="controls compact"><button id="higherBtn" class="primary">По-висока</button><button id="lowerBtn">По-ниска</button></div></div></div>
+              <div class="controls"><button id="higherResetBtn">Нова серия</button></div>
+            </div>
+
+            <div id="redblack" class="game-view">
+              <div class="center-game"><span class="lane-title">Следващата карта</span><div id="redBlackCard" class="single-card-slot"></div></div>
+              <div class="controls"><button id="guessRedBtn" class="primary red-action">Червена</button><button id="guessBlackBtn">Черна</button><button id="redBlackResetBtn">Нова серия</button></div>
+            </div>
+
+            <div id="suit" class="game-view">
+              <div class="center-game"><span class="lane-title">Познай боята</span><div id="suitCard" class="single-card-slot"></div></div>
+              <div class="controls suit-controls"><button data-suit="♠">♠ Пика</button><button data-suit="♥" class="red-action">♥ Купа</button><button data-suit="♦" class="red-action">♦ Каро</button><button data-suit="♣">♣ Спатия</button></div>
+            </div>
+
+            <div id="lucky13" class="game-view">
+              <div class="lane"><span class="lane-title">Двете карти</span><div id="luckyHand" class="hand center-hand"></div></div>
+              <div class="prediction wide"><span class="label">Сборът ще е...</span><div class="controls compact"><button id="under13Btn">Под 13</button><button id="exact13Btn" class="primary">Точно 13</button><button id="over13Btn">Над 13</button></div></div>
+            </div>
+
+            <div id="baccarat" class="game-view">
+              <div class="duel"><div><span class="lane-title">Играч</span><div id="baccaratPlayer" class="hand mini-table-hand"></div></div><strong class="versus">9</strong><div><span class="lane-title">Банкер</span><div id="baccaratBanker" class="hand mini-table-hand"></div></div></div>
+              <div class="controls"><button id="betPlayerBtn">Играч</button><button id="betBankerBtn" class="primary">Банкер</button><button id="betTieBtn">Равен</button></div>
+            </div>
+
+            <div id="snap" class="game-view">
+              <div class="duel"><div><span class="lane-title">Карта 1</span><div id="snapCardOne" class="single-card-slot"></div></div><strong class="versus">=</strong><div><span class="lane-title">Карта 2</span><div id="snapCardTwo" class="single-card-slot"></div></div></div>
+              <div class="controls"><button id="snapYesBtn" class="primary">Snap</button><button id="snapNoBtn">Не са еднакви</button><button id="snapResetBtn">Нова серия</button></div>
+            </div>
+
+            <div id="pyramid" class="game-view">
+              <div id="pyramidGrid" class="pyramid-grid" aria-label="Pyramid 13 карти"></div>
+              <div class="controls"><button id="pyramidResetBtn" class="primary">Нова пирамида</button></div>
+            </div>
+
+            <div id="klondike" class="game-view">
+              <div class="klondike-board">
+                <div class="klondike-top">
+                  <button id="klondikeStock" class="stock-pile" type="button">Тесте</button>
+                  <div id="klondikeWaste" class="single-card-slot compact-slot"></div>
+                  <div id="klondikeFoundations" class="foundation-row" aria-label="Фондации"></div>
+                </div>
+                <div id="klondikeTableau" class="tableau-row" aria-label="Колони"></div>
+              </div>
+              <div class="controls">
+                <button id="klondikeMoveFoundationBtn" class="primary">Качи отворената карта</button>
+                <button id="klondikeAutoBtn">Авто ход</button>
+                <button id="klondikeResetBtn">Нова игра</button>
+              </div>
+            </div>
+
+            <div id="mines" class="game-view">
+              <div class="mines-topbar">
+                <div class="mines-stat danger"><span class="label">Мини</span><strong id="minesCount">10</strong></div>
+                <div class="mines-stat"><span class="label">Неотворени</span><strong id="minesUnopened">0</strong></div>
+                <div class="mines-stat"><span class="label">Безопасни оставащи</span><strong id="minesSafeLeft">0</strong></div>
+                <button id="minesTopResetBtn" class="primary">Нова игра</button>
+              </div>
+              <p id="minesMessage" class="mines-message compact">Ляв клик отваря, десен клик слага флаг.</p>
+              <div id="minesGrid" class="mines-grid" aria-label="Minesweeper поле"></div>
+              <div class="controls">
+                <button id="minesRevealModeBtn" class="primary">Ляв клик: Отваряне</button>
+                <button id="minesFlagModeBtn">Десен клик: Флаг</button>
+                <button id="minesResetBtn">Нова игра</button>
+              </div>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <div id="profileModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Настройки на профил">
+      <section class="modal-panel">
+        <div class="modal-head">
+          <div>
+            <p class="eyebrow">Профил</p>
+            <h2 id="profileModalName">Играч</h2>
+          </div>
+          <button id="closeProfileModalBtn" class="ghost-button">Затвори</button>
+        </div>
+        <div class="settings-grid">
+          <div class="setting-card"><span class="label">Level</span><strong id="profileModalLevel">1</strong></div>
+          <div class="setting-card"><span class="label">XP</span><strong id="profileModalXp">0</strong></div>
+          <div class="setting-card"><span class="label">Режим</span><strong id="profileModalMode">Акаунт</strong></div>
+        </div>
+        <div class="setting-card wide">
+          <span class="label">До следващ level</span>
+          <div class="xp-track"><span id="profileModalXpFill"></span></div>
+          <p><span id="profileModalXpText">0 / 0 XP</span></p>
+        </div>
+        <div class="auth-actions">
+          <button id="modalNewMinesBtn" class="primary">Нова Minesweeper игра</button>
+          <button id="modalBackLobbyBtn">Към игрите</button>
+          <button id="modalLogoutBtn" class="ghost-button">Изход</button>
+        </div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
